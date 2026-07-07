@@ -56,7 +56,7 @@ sudo yum install -y git
 ## 3. Get the project onto the instance
 
 ```bash
-git clone https://github.com/<your-username>/cloudforge-idp.git
+git clone https://github.com/Shaikarif143/cloudforge-idp.git
 cd cloudforge-idp
 ```
 
