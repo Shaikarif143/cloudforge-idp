@@ -1,0 +1,47 @@
+# Values file for the kube-prometheus-stack Helm chart
+# (helm repo add prometheus-community https://prometheus-community.github.io/helm-charts)
+# helm install monitoring prometheus-community/kube-prometheus-stack -f prometheus-values.yaml
+
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+    serviceMonitorSelectorNilUsesHelmValues: false
+    additionalScrapeConfigs:
+      - job_name: "cloudforge-app"
+        kubernetes_sd_configs:
+          - role: pod
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            regex: cloudforge-app
+            action: keep
+
+alertmanager:
+  config:
+    route:
+      receiver: "slack-notifications"
+      group_by: ["alertname", "namespace"]
+      routes:
+        - match:
+            severity: critical
+          receiver: "slack-notifications"
+          continue: true
+    receivers:
+      - name: "slack-notifications"
+        slack_configs:
+          - api_url: "<SLACK_WEBHOOK_URL>" # replace via secret / Helm --set at deploy time
+            channel: "#cloudforge-alerts"
+            send_resolved: true
+
+grafana:
+  adminPassword: "<CHANGE_ME>" # replace, or better: pull from AWS Secrets Manager via external-secrets
+  defaultDashboardsEnabled: true
+  persistence:
+    enabled: true
+    size: 5Gi

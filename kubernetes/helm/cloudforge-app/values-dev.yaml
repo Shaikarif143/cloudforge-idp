@@ -1,0 +1,8 @@
+replicaCount: 2
+image:
+  tag: "latest"
+autoscaling:
+  minReplicas: 1
+  maxReplicas: 3
+ingress:
+  host: "dev.cloudforge.example.com"

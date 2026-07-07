@@ -1,0 +1,15 @@
+replicaCount: 3
+image:
+  tag: "latest"
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+autoscaling:
+  minReplicas: 3
+  maxReplicas: 10
+ingress:
+  host: "app.cloudforge.example.com"

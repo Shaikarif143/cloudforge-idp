@@ -1,0 +1,7 @@
+[
+  "tests/test_main.py::test_create_deployment_rejects_invalid_app_name",
+  "tests/test_main.py::test_create_deployment_success",
+  "tests/test_main.py::test_deployment_status_not_found",
+  "tests/test_main.py::test_healthz",
+  "tests/test_main.py::test_readyz"
+]

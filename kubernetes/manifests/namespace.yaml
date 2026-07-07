@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudforge-dev
+  labels:
+    environment: dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudforge-qa
+  labels:
+    environment: qa
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudforge-prod
+  labels:
+    environment: prod

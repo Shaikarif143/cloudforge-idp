@@ -1,0 +1,41 @@
+# Default values — overridden per-environment by values-<env>.yaml
+replicaCount: 2
+
+image:
+  repository: ""  # set to the ECR repository URL, e.g. 123456789.dkr.ecr.us-east-1.amazonaws.com/cloudforge-dev-cloudforge-app
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+livenessProbe:
+  path: /healthz
+  initialDelaySeconds: 10
+  periodSeconds: 15
+
+readinessProbe:
+  path: /readyz
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+ingress:
+  enabled: true
+  className: alb
+  host: ""  # set per environment, e.g. dev.example.com
